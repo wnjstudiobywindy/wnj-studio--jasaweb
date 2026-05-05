@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLAM SALON — Cantik & Percaya Diri</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FDF8F4;--dark:#1C1410;
+    --rose:#C4706A;--rose2:#E8948E;--rose3:#F5C4C0;
+    --gold:#C9A05A;--cream:#F5EDE4;--cream2:#EDD8CC;
+    --text:#3A2820;--muted:#A08880;--white:#FFFFFF;--green:#25D366;
+    --border:#EDE0D8;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;overflow-x:hidden;}
+
+  .wa-float{position:fixed;bottom:24px;right:24px;z-index:999;width:58px;height:58px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.6rem;box-shadow:0 4px 20px rgba(37,211,102,.4);animation:pulse 2.5s ease-in-out infinite;transition:transform .2s;}
+  .wa-float:hover{transform:scale(1.1);}
+  @keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4);}50%{box-shadow:0 4px 32px rgba(37,211,102,.7);}}
+
+  header{background:var(--white);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border);}
+  .logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--dark);letter-spacing:.05em;}
+  .logo span{color:var(--rose);}
+  .header-wa{background:var(--rose);color:var(--white);text-decoration:none;padding:9px 20px;border-radius:50px;font-size:.75rem;font-weight:700;letter-spacing:.05em;display:flex;align-items:center;gap:6px;transition:opacity .2s;}
+  .header-wa:hover{opacity:.88;}
+
+  .hero{background:var(--dark);padding:64px 24px 72px;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(196,112,106,.2),transparent 65%);}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(196,112,106,.12);border:1px solid rgba(196,112,106,.25);color:var(--rose2);font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:7px 18px;border-radius:50px;margin-bottom:28px;opacity:0;animation:up .7s .1s forwards;}
+  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,9vw,4.5rem);color:var(--white);line-height:1.1;margin-bottom:16px;opacity:0;animation:up .7s .25s forwards;}
+  .hero-title em{color:var(--rose2);font-style:italic;}
+  .hero-sub{font-size:.95rem;color:rgba(255,255,255,.5);max-width:380px;margin:0 auto 36px;line-height:1.8;font-weight:300;opacity:0;animation:up .7s .4s forwards;}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:up .7s .55s forwards;}
+  .btn-rose{background:var(--rose);color:var(--white);text-decoration:none;padding:14px 32px;border-radius:50px;font-weight:700;font-size:.85rem;letter-spacing:.05em;transition:transform .2s,opacity .2s;box-shadow:0 4px 20px rgba(196,112,106,.35);}
+  .btn-rose:hover{transform:translateY(-2px);opacity:.9;}
+  .btn-ghost{background:transparent;color:rgba(255,255,255,.65);text-decoration:none;padding:14px 32px;border-radius:50px;font-weight:500;font-size:.85rem;border:1px solid rgba(255,255,255,.15);transition:border-color .2s,color .2s;}
+  .btn-ghost:hover{border-color:var(--rose2);color:var(--rose2);}
+  .hero-stats{display:flex;justify-content:center;gap:40px;margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07);opacity:0;animation:up .7s .7s forwards;}
+  .stat-val{font-size:1.8rem;font-weight:700;color:var(--rose2);line-height:1;}
+  .stat-lbl{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:4px;}
+
+  .marquee{background:var(--rose);padding:12px 0;overflow:hidden;}
+  .marquee-track{display:flex;white-space:nowrap;animation:scroll 20s linear infinite;}
+  .marquee-item{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--white);padding:0 32px;display:flex;align-items:center;gap:16px;}
+  .marquee-item::after{content:'✦';font-size:.5rem;}
+
+  section{padding:64px 24px;}
+  .sec-tag{display:inline-block;background:var(--cream2);color:var(--rose);font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:6px 16px;border-radius:50px;margin-bottom:16px;}
+  .sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin-bottom:8px;}
+  .sec-title span{color:var(--rose);}
+  .sec-sub{font-size:.88rem;color:var(--muted);line-height:1.7;font-weight:300;}
+
+  /* LAYANAN */
+  .layanan-section{background:var(--cream);}
+  .layanan-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:36px;}
+  @media(min-width:480px){.layanan-grid{grid-template-columns:repeat(2,1fr);}}
+  .layanan-card{background:var(--white);border-radius:16px;padding:20px;display:flex;align-items:center;gap:16px;border:1px solid var(--border);transition:border-color .2s,transform .2s,box-shadow .2s;}
+  .layanan-card:hover{border-color:var(--rose2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(196,112,106,.1);}
+  .layanan-icon{width:56px;height:56px;background:var(--cream2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;}
+  .layanan-info{flex:1;}
+  .layanan-name{font-weight:700;font-size:.92rem;margin-bottom:4px;}
+  .layanan-desc{font-size:.72rem;color:var(--muted);line-height:1.5;margin-bottom:8px;}
+  .layanan-price{font-weight:800;font-size:.95rem;color:var(--rose);}
+  .layanan-btn{background:var(--rose);color:var(--white);border:none;border-radius:8px;padding:8px 16px;font-family:'Nunito',sans-serif;font-size:.72rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;transition:opacity .2s;white-space:nowrap;flex-shrink:0;}
+  .layanan-btn:hover{opacity:.88;}
+
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px;}
+  @media(min-width:600px){.why-grid{grid-template-columns:repeat(4,1fr);}}
+  .why-item{background:var(--white);border-radius:16px;padding:24px 18px;text-align:center;border:1px solid var(--border);transition:border-color .2s,transform .2s;}
+  .why-item:hover{border-color:var(--rose2);transform:translateY(-3px);}
+  .why-icon{font-size:2rem;margin-bottom:12px;}
+  .why-title{font-weight:700;font-size:.88rem;margin-bottom:6px;}
+  .why-desc{font-size:.72rem;color:var(--muted);line-height:1.6;font-weight:300;}
+
+  /* BOOKING */
+  .booking-section{background:var(--cream);}
+  .booking-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px;}
+  @media(min-width:600px){.booking-steps{grid-template-columns:repeat(4,1fr);}}
+  .bstep{text-align:center;}
+  .bstep-circle{width:56px;height:56px;background:var(--rose);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;margin:0 auto 14px;}
+  .bstep-title{font-weight:700;font-size:.85rem;margin-bottom:6px;}
+  .bstep-desc{font-size:.72rem;color:var(--muted);line-height:1.6;font-weight:300;}
+
+  .testi-section{background:var(--bg);}
+  .testi-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:36px;}
+  @media(min-width:600px){.testi-grid{grid-template-columns:repeat(3,1fr);}}
+  .testi-card{background:var(--white);border-radius:16px;padding:24px;border:1px solid var(--border);}
+  .testi-stars{color:#F5A623;font-size:.8rem;margin-bottom:10px;}
+  .testi-text{font-size:.82rem;line-height:1.75;font-style:italic;color:var(--text);margin-bottom:16px;font-weight:300;}
+  .testi-name{font-weight:700;font-size:.82rem;}
+  .testi-loc{font-size:.7rem;color:var(--muted);}
+
+  .cta-section{background:var(--dark);text-align:center;padding:72px 24px;position:relative;overflow:hidden;}
+  .cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(196,112,106,.15),transparent 65%);}
+  .cta-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,3.2rem);color:var(--white);line-height:1.2;margin-bottom:16px;position:relative;}
+  .cta-title span{color:var(--rose2);}
+  .cta-sub{font-size:.88rem;color:rgba(255,255,255,.45);max-width:360px;margin:0 auto 36px;line-height:1.8;font-weight:300;position:relative;}
+  .cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:var(--white);text-decoration:none;padding:16px 40px;border-radius:50px;font-weight:700;font-size:.88rem;box-shadow:0 4px 24px rgba(37,211,102,.35);transition:transform .2s,opacity .2s;position:relative;}
+  .cta-btn:hover{transform:translateY(-3px);opacity:.92;}
+
+  footer{background:#140E0C;padding:36px 24px 24px;text-align:center;border-top:1px solid rgba(255,255,255,.05);}
+  .footer-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--white);margin-bottom:8px;}
+  .footer-logo span{color:var(--rose2);}
+  .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:16px 0;font-size:.78rem;}
+  .footer-links a{color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s;}
+  .footer-links a:hover{color:var(--rose2);}
+  .footer-copy{font-size:.7rem;color:rgba(255,255,255,.18);margin-top:20px;}
+  .footer-made{font-size:.68rem;color:rgba(255,255,255,.12);margin-top:6px;}
+  .footer-made span{color:var(--rose2);}
+
+  @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20booking%20treatment!" target="_blank" class="wa-float">💬</a>
+
+<header>
+  <div class="logo">GLAM <span>SALON</span></div>
+  <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20booking%20sekarang!" target="_blank" class="header-wa">💬 Booking Sekarang</a>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">💆 Buka Setiap Hari 09.00 – 20.00</div>
+  <h1 class="hero-title">Tampil <em>Cantik</em><br>& Percaya Diri</h1>
+  <p class="hero-sub">Perawatan rambut, wajah, dan kuku oleh tenaga profesional berpengalaman. Booking mudah via WhatsApp!</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20booking%20treatment!" target="_blank" class="btn-rose">💬 Booking Sekarang</a>
+    <a href="#layanan" class="btn-ghost">Lihat Layanan ↓</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-val">1rb+</div><div class="stat-lbl">Klien</div></div>
+    <div><div class="stat-val">5 Thn</div><div class="stat-lbl">Pengalaman</div></div>
+    <div><div class="stat-val">⭐4.9</div><div class="stat-lbl">Rating</div></div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Hair Treatment</span><span class="marquee-item">Cat Rambut</span>
+    <span class="marquee-item">Facial</span><span class="marquee-item">Nail Art</span>
+    <span class="marquee-item">Smoothing</span><span class="marquee-item">Eyelash Extension</span>
+    <span class="marquee-item">Hair Treatment</span><span class="marquee-item">Cat Rambut</span>
+    <span class="marquee-item">Facial</span><span class="marquee-item">Nail Art</span>
+    <span class="marquee-item">Smoothing</span><span class="marquee-item">Eyelash Extension</span>
+  </div>
+</div>
+
+<section class="layanan-section" id="layanan">
+  <div class="reveal">
+    <div class="sec-tag">✨ Layanan</div>
+    <h2 class="sec-title">Menu <span>Treatment</span></h2>
+    <p class="sec-sub">Semua layanan dikerjakan oleh beautician profesional bersertifikat</p>
+  </div>
+  <div class="layanan-grid reveal">
+    <div class="layanan-card">
+      <div class="layanan-icon">💇</div>
+      <div class="layanan-info"><div class="layanan-name">Hair Treatment</div><div class="layanan-desc">Creambath, masker, keratin — rambut sehat berkilau</div><div class="layanan-price">Mulai Rp 50.000</div></div>
+      <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20booking%20Hair%20Treatment" target="_blank" class="layanan-btn">Booking</a>
+    </div>
+    <div class="layanan-card">
+      <div class="layanan-icon">🎨</div>
+      <div class="layanan-info"><div class="layanan-name">Cat Rambut</div><div class="layanan-desc">Full color, highlight, balayage — cat premium tahan lama</div><div class="layanan-price">Mulai Rp 150.000</div></div>
+      <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20booking%20Cat%20Rambut" target="_blank" class="layanan-btn">Booking</a>
+    </div>
+    <div class="layanan-card">
+      <div class="layanan-icon">✨</div>
+      <div class="layanan-info"><div class="layanan-name">Smoothing & Rebonding</div><div class="layanan-desc">Rambut lurus sempurna, tahan 6–12 bulan</div><div class="layanan-price">Mulai Rp 200.000</div></div>
+      <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20booking%20Smoothing" target="_blank" class="layanan-btn">Booking</a>
+    </div>
+    <div class="layanan-card">
+      <div class="layanan-icon">💆</div>
+      <div class="layanan-info"><div class="layanan-name">Facial Wajah</div><div class="layanan-desc">Pembersihan mendalam, kulit cerah & glowing</div><div class="layanan-price">Mulai Rp 80.000</div></div>
+      <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20booking%20Facial" target="_blank" class="layanan-btn">Booking</a>
+    </div>
+    <div class="layanan-card">
+      <div class="layanan-icon">💅</div>
+      <div class="layanan-info"><div class="layanan-name">Nail Art & Manicure</div><div class="layanan-desc">Desain custom, gel polish, kuku cantik tahan lama</div><div class="layanan-price">Mulai Rp 60.000</div></div>
+      <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20booking%20Nail%20Art" target="_blank" class="layanan-btn">Booking</a>
+    </div>
+    <div class="layanan-card">
+      <div class="layanan-icon">👁️</div>
+      <div class="layanan-info"><div class="layanan-name">Eyelash Extension</div><div class="layanan-desc">Bulu mata lentik natural, tahan 3–4 minggu</div><div class="layanan-price">Mulai Rp 120.000</div></div>
+      <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20booking%20Eyelash%20Extension" target="_blank" class="layanan-btn">Booking</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <div class="sec-tag">💖 Keunggulan</div>
+    <h2 class="sec-title">Kenapa <span>Pilih Kami?</span></h2>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-item"><div class="why-icon">👩‍🎓</div><div class="why-title">Beautician Bersertifikat</div><div class="why-desc">Tim kami terlatih dan berpengalaman 5+ tahun</div></div>
+    <div class="why-item"><div class="why-icon">🧴</div><div class="why-title">Produk Premium</div><div class="why-desc">Pakai produk original terpercaya, aman untuk kulit</div></div>
+    <div class="why-item"><div class="why-icon">✅</div><div class="why-title">Bersih & Nyaman</div><div class="why-desc">Alat steril, ruangan bersih, suasana nyaman</div></div>
+    <div class="why-item"><div class="why-icon">💰</div><div class="why-title">Harga Terjangkau</div><div class="why-desc">Kualitas salon bintang lima, harga bersahabat</div></div>
+  </div>
+</section>
+
+<section class="booking-section">
+  <div class="reveal">
+    <div class="sec-tag">📱 Cara Booking</div>
+    <h2 class="sec-title">Booking <span>Gampang Banget!</span></h2>
+  </div>
+  <div class="booking-steps reveal">
+    <div class="bstep"><div class="bstep-circle">1</div><div class="bstep-title">Chat WA</div><div class="bstep-desc">Hubungi kami via WhatsApp</div></div>
+    <div class="bstep"><div class="bstep-circle">2</div><div class="bstep-title">Pilih Layanan</div><div class="bstep-desc">Tentukan treatment yang diinginkan</div></div>
+    <div class="bstep"><div class="bstep-circle">3</div><div class="bstep-title">Pilih Jadwal</div><div class="bstep-desc">Tentukan hari & jam kedatangan</div></div>
+    <div class="bstep"><div class="bstep-circle">4</div><div class="bstep-title">Datang & Cantik!</div><div class="bstep-desc">Langsung dilayani tanpa antri lama 💅</div></div>
+  </div>
+</section>
+
+<section class="testi-section">
+  <div class="reveal">
+    <div class="sec-tag">💬 Testimoni</div>
+    <h2 class="sec-title">Kata <span>Klien Kami</span></h2>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Hair treatment-nya bagus banget! Rambut jadi lebih lembut dan berkilau. Mbak-mbaknya juga ramah dan profesional!"</p><div class="testi-name">Rara Indriani</div><div class="testi-loc">Pelanggan Setia · Jakarta</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Facial di sini hasilnya beda! Kulit langsung cerah dan kenyal. Sudah 6 bulan rutin dan kulit makin bagus!"</p><div class="testi-name">Mega Putri</div><div class="testi-loc">Klien Rutin · Depok</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Nail art-nya rapi banget, sesuai referensi yang aku kasih. Tempatnya juga bersih dan nyaman, betah lama-lama!"</p><div class="testi-name">Lisa Amalia</div><div class="testi-loc">Pelanggan Baru · Bogor</div></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="reveal">
+    <h2 class="cta-title">Siap Tampil <span>Lebih Cantik?</span></h2>
+    <p class="cta-sub">Booking sekarang sebelum jadwal penuh! Respon cepat, pelayanan terbaik.</p>
+    <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20booking%20treatment%20di%20Glam%20Salon!" target="_blank" class="cta-btn">💬 Booking via WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">GLAM <span>SALON</span></div>
+  <div class="footer-links">
+    <a href="https://wa.me/6289630486382" target="_blank">📱 WhatsApp</a>
+    <a href="https://instagram.com/_wnjstudio_" target="_blank">📸 Instagram</a>
+    <span style="color:rgba(255,255,255,.3)">🕐 Buka 09.00 – 20.00</span>
+  </div>
+  <div class="footer-copy">© 2026 Glam Salon · All rights reserved.</div>
+  <div class="footer-made">Website by <span>WNJ STUDIO</span></div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>

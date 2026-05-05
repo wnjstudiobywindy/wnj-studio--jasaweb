@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZARA FASHION — Baju Kekinian Harga Terjangkau</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:    #FAFAFA;
+    --dark:  #111116;
+    --pink:  #E8507A;
+    --pink2: #FF7CA0;
+    --lilac: #F0E6F6;
+    --lilac2:#E2D4EE;
+    --text:  #2A2A35;
+    --muted: #9090A0;
+    --white: #FFFFFF;
+    --green: #25D366;
+    --border:#EBEBF0;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+  /* FLOATING WA */
+  .wa-float{
+    position:fixed;bottom:24px;right:24px;z-index:999;
+    width:58px;height:58px;background:var(--green);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    text-decoration:none;font-size:1.6rem;
+    box-shadow:0 4px 20px rgba(37,211,102,.4);
+    animation:pulse 2.5s ease-in-out infinite;transition:transform .2s;
+  }
+  .wa-float:hover{transform:scale(1.1);}
+  @keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4);}50%{box-shadow:0 4px 32px rgba(37,211,102,.7);}}
+
+  /* HEADER */
+  header{
+    background:var(--white);padding:16px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+    position:sticky;top:0;z-index:100;
+    border-bottom:1px solid var(--border);
+  }
+  .logo{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--dark);letter-spacing:.05em;}
+  .logo span{color:var(--pink);}
+  .header-wa{
+    background:var(--pink);color:var(--white);text-decoration:none;
+    padding:9px 20px;border-radius:50px;
+    font-size:.75rem;font-weight:700;letter-spacing:.05em;
+    display:flex;align-items:center;gap:6px;transition:opacity .2s;
+  }
+  .header-wa:hover{opacity:.88;}
+
+  /* HERO */
+  .hero{
+    background:var(--dark);
+    padding:64px 24px 72px;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 0%,rgba(232,80,122,.18),transparent 65%);
+  }
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(232,80,122,.12);border:1px solid rgba(232,80,122,.25);
+    color:var(--pink2);font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    padding:7px 18px;border-radius:50px;margin-bottom:28px;
+    opacity:0;animation:up .7s .1s forwards;
+  }
+  .hero-title{
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(2.5rem,9vw,4.5rem);color:var(--white);
+    line-height:1.1;margin-bottom:16px;
+    opacity:0;animation:up .7s .25s forwards;
+  }
+  .hero-title em{color:var(--pink2);font-style:italic;}
+  .hero-sub{
+    font-size:.95rem;color:rgba(255,255,255,.5);
+    max-width:380px;margin:0 auto 36px;line-height:1.8;font-weight:300;
+    opacity:0;animation:up .7s .4s forwards;
+  }
+  .hero-btns{
+    display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+    opacity:0;animation:up .7s .55s forwards;
+  }
+  .btn-pink{
+    background:var(--pink);color:var(--white);text-decoration:none;
+    padding:14px 32px;border-radius:50px;
+    font-weight:700;font-size:.85rem;letter-spacing:.05em;
+    transition:transform .2s,opacity .2s;
+    box-shadow:0 4px 20px rgba(232,80,122,.35);
+  }
+  .btn-pink:hover{transform:translateY(-2px);opacity:.9;}
+  .btn-ghost{
+    background:transparent;color:rgba(255,255,255,.65);text-decoration:none;
+    padding:14px 32px;border-radius:50px;font-weight:500;font-size:.85rem;
+    border:1px solid rgba(255,255,255,.15);transition:border-color .2s,color .2s;
+  }
+  .btn-ghost:hover{border-color:var(--pink2);color:var(--pink2);}
+
+  .hero-stats{
+    display:flex;justify-content:center;gap:40px;
+    margin-top:48px;padding-top:40px;
+    border-top:1px solid rgba(255,255,255,.07);
+    opacity:0;animation:up .7s .7s forwards;
+  }
+  .stat-val{font-size:1.8rem;font-weight:700;color:var(--pink2);line-height:1;}
+  .stat-lbl{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:4px;}
+
+  /* MARQUEE */
+  .marquee{background:var(--pink);padding:12px 0;overflow:hidden;}
+  .marquee-track{display:flex;white-space:nowrap;animation:scroll 20s linear infinite;}
+  .marquee-item{
+    font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--white);padding:0 32px;
+    display:flex;align-items:center;gap:16px;
+  }
+  .marquee-item::after{content:'♥';font-size:.6rem;}
+
+  /* SECTION */
+  section{padding:64px 24px;}
+  .sec-tag{
+    display:inline-block;background:var(--lilac);color:var(--pink);
+    font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    padding:6px 16px;border-radius:50px;margin-bottom:16px;
+  }
+  .sec-title{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin-bottom:8px;}
+  .sec-title span{color:var(--pink);}
+  .sec-sub{font-size:.88rem;color:var(--muted);line-height:1.7;font-weight:300;}
+
+  /* PRODUK */
+  .produk-section{background:var(--lilac);}
+  .produk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px;}
+  @media(min-width:600px){.produk-grid{grid-template-columns:repeat(3,1fr);}}
+
+  .produk-card{
+    background:var(--white);border-radius:16px;overflow:hidden;
+    box-shadow:0 2px 12px rgba(232,80,122,.07);
+    transition:transform .25s,box-shadow .25s;
+  }
+  .produk-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(232,80,122,.13);}
+  .produk-img{
+    width:100%;aspect-ratio:3/4;
+    display:flex;align-items:center;justify-content:center;
+    font-size:4rem;
+    background:linear-gradient(135deg,var(--lilac),var(--lilac2));
+    position:relative;
+  }
+  .produk-badge{
+    position:absolute;top:10px;left:10px;
+    background:var(--pink);color:var(--white);
+    font-size:.6rem;font-weight:700;letter-spacing:.1em;
+    padding:4px 10px;border-radius:50px;
+  }
+  .produk-info{padding:14px;}
+  .produk-name{font-weight:700;font-size:.9rem;margin-bottom:4px;}
+  .produk-desc{font-size:.72rem;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+  .produk-price-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .produk-price{font-weight:800;font-size:1rem;color:var(--pink);}
+  .produk-price-ori{font-size:.75rem;color:var(--muted);text-decoration:line-through;}
+  .produk-btn{
+    width:100%;background:var(--pink);color:var(--white);
+    border:none;border-radius:8px;padding:9px;
+    font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:700;
+    cursor:pointer;text-decoration:none;display:block;text-align:center;
+    transition:opacity .2s;
+  }
+  .produk-btn:hover{opacity:.88;}
+
+  /* KEUNGGULAN */
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px;}
+  @media(min-width:600px){.why-grid{grid-template-columns:repeat(4,1fr);}}
+  .why-item{
+    background:var(--white);border-radius:16px;padding:24px 18px;text-align:center;
+    border:1px solid var(--border);transition:border-color .2s,transform .2s;
+  }
+  .why-item:hover{border-color:var(--pink2);transform:translateY(-3px);}
+  .why-icon{font-size:2rem;margin-bottom:12px;}
+  .why-title{font-weight:700;font-size:.88rem;margin-bottom:6px;}
+  .why-desc{font-size:.72rem;color:var(--muted);line-height:1.6;font-weight:300;}
+
+  /* TESTI */
+  .testi-section{background:var(--lilac);}
+  .testi-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:36px;}
+  @media(min-width:600px){.testi-grid{grid-template-columns:repeat(3,1fr);}}
+  .testi-card{
+    background:var(--white);border-radius:16px;padding:24px;
+    border:1px solid var(--lilac2);
+  }
+  .testi-stars{color:#F5A623;font-size:.8rem;margin-bottom:10px;}
+  .testi-text{font-size:.82rem;line-height:1.75;font-style:italic;color:var(--text);margin-bottom:16px;font-weight:300;}
+  .testi-name{font-weight:700;font-size:.82rem;}
+  .testi-loc{font-size:.7rem;color:var(--muted);}
+
+  /* CTA */
+  .cta-section{background:var(--dark);text-align:center;padding:72px 24px;position:relative;overflow:hidden;}
+  .cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(232,80,122,.15),transparent 65%);}
+  .cta-title{font-family:'DM Serif Display',serif;font-size:clamp(2rem,6vw,3.2rem);color:var(--white);line-height:1.2;margin-bottom:16px;position:relative;}
+  .cta-title span{color:var(--pink2);}
+  .cta-sub{font-size:.88rem;color:rgba(255,255,255,.45);max-width:360px;margin:0 auto 36px;line-height:1.8;font-weight:300;position:relative;}
+  .cta-btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--green);color:var(--white);text-decoration:none;
+    padding:16px 40px;border-radius:50px;font-weight:700;font-size:.88rem;
+    box-shadow:0 4px 24px rgba(37,211,102,.35);
+    transition:transform .2s,opacity .2s;position:relative;
+  }
+  .cta-btn:hover{transform:translateY(-3px);opacity:.92;}
+
+  /* FOOTER */
+  footer{background:#0D0D12;padding:36px 24px 24px;text-align:center;border-top:1px solid rgba(255,255,255,.05);}
+  .footer-logo{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--white);margin-bottom:8px;}
+  .footer-logo span{color:var(--pink2);}
+  .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:16px 0;font-size:.78rem;}
+  .footer-links a{color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s;}
+  .footer-links a:hover{color:var(--pink2);}
+  .footer-copy{font-size:.7rem;color:rgba(255,255,255,.18);margin-top:20px;}
+  .footer-made{font-size:.68rem;color:rgba(255,255,255,.12);margin-top:6px;}
+  .footer-made span{color:var(--pink2);}
+
+  @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20tanya%20produk!" target="_blank" class="wa-float">💬</a>
+
+<header>
+  <div class="logo">ZARA <span>FASHION</span></div>
+  <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20order%20baju!" target="_blank" class="header-wa">💬 Order Sekarang</a>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">👗 New Arrival Setiap Minggu</div>
+  <h1 class="hero-title">Tampil <em>Kece</em><br>Harga Bersahabat</h1>
+  <p class="hero-sub">Koleksi baju kekinian, hijab, dan outfit kasual. Kualitas bagus, harga mulai 50ribuan!</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20lihat%20koleksi!" target="_blank" class="btn-pink">💬 Lihat Koleksi</a>
+    <a href="#produk" class="btn-ghost">Shop Now ↓</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-val">2rb+</div><div class="stat-lbl">Pelanggan</div></div>
+    <div><div class="stat-val">500+</div><div class="stat-lbl">Produk</div></div>
+    <div><div class="stat-val">⭐4.9</div><div class="stat-lbl">Rating</div></div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">New Arrival</span><span class="marquee-item">Free Ongkir</span>
+    <span class="marquee-item">COD Tersedia</span><span class="marquee-item">Baju Kekinian</span>
+    <span class="marquee-item">Harga Grosir</span><span class="marquee-item">Reseller Welcome</span>
+    <span class="marquee-item">New Arrival</span><span class="marquee-item">Free Ongkir</span>
+    <span class="marquee-item">COD Tersedia</span><span class="marquee-item">Baju Kekinian</span>
+    <span class="marquee-item">Harga Grosir</span><span class="marquee-item">Reseller Welcome</span>
+  </div>
+</div>
+
+<section class="produk-section" id="produk">
+  <div class="reveal">
+    <div class="sec-tag">👗 Koleksi</div>
+    <h2 class="sec-title">Produk <span>Terlaris</span></h2>
+    <p class="sec-sub">Pilihan outfit kekinian yang selalu update setiap minggu</p>
+  </div>
+  <div class="produk-grid reveal">
+    <div class="produk-card">
+      <div class="produk-img">👗<div class="produk-badge">BEST SELLER</div></div>
+      <div class="produk-info">
+        <div class="produk-name">Dress Midi Polos</div>
+        <div class="produk-desc">Bahan adem, fit all size S-XL</div>
+        <div class="produk-price-row"><span class="produk-price">Rp 85.000</span><span class="produk-price-ori">Rp 120.000</span></div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20order%20Dress%20Midi%20Polos" target="_blank" class="produk-btn">Order via WA</a>
+      </div>
+    </div>
+    <div class="produk-card">
+      <div class="produk-img">🧥<div class="produk-badge">NEW</div></div>
+      <div class="produk-info">
+        <div class="produk-name">Outer Cardigan</div>
+        <div class="produk-desc">Rajut halus, 5 pilihan warna</div>
+        <div class="produk-price-row"><span class="produk-price">Rp 95.000</span></div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20order%20Outer%20Cardigan" target="_blank" class="produk-btn">Order via WA</a>
+      </div>
+    </div>
+    <div class="produk-card">
+      <div class="produk-img">👚</div>
+      <div class="produk-info">
+        <div class="produk-name">Blouse Crinkle</div>
+        <div class="produk-desc">Anti kusut, cocok kerja & santai</div>
+        <div class="produk-price-row"><span class="produk-price">Rp 65.000</span><span class="produk-price-ori">Rp 85.000</span></div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20order%20Blouse%20Crinkle" target="_blank" class="produk-btn">Order via WA</a>
+      </div>
+    </div>
+    <div class="produk-card">
+      <div class="produk-img">🧣<div class="produk-badge">HOT</div></div>
+      <div class="produk-info">
+        <div class="produk-name">Hijab Segi Empat</div>
+        <div class="produk-desc">Voal premium, 20+ warna</div>
+        <div class="produk-price-row"><span class="produk-price">Rp 45.000</span></div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20order%20Hijab%20Segi%20Empat" target="_blank" class="produk-btn">Order via WA</a>
+      </div>
+    </div>
+    <div class="produk-card">
+      <div class="produk-img">👖</div>
+      <div class="produk-info">
+        <div class="produk-name">Celana Kulot</div>
+        <div class="produk-desc">Bahan katun, nyaman dipakai</div>
+        <div class="produk-price-row"><span class="produk-price">Rp 75.000</span></div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20order%20Celana%20Kulot" target="_blank" class="produk-btn">Order via WA</a>
+      </div>
+    </div>
+    <div class="produk-card">
+      <div class="produk-img">👗<div class="produk-badge">SET</div></div>
+      <div class="produk-info">
+        <div class="produk-name">Co-ord Set Casual</div>
+        <div class="produk-desc">Atasan + bawahan matching</div>
+        <div class="produk-price-row"><span class="produk-price">Rp 135.000</span><span class="produk-price-ori">Rp 180.000</span></div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20order%20Co-ord%20Set" target="_blank" class="produk-btn">Order via WA</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="keunggulan">
+  <div class="reveal">
+    <div class="sec-tag">✨ Kenapa Pilih Kami</div>
+    <h2 class="sec-title">Belanja <span>Lebih Nyaman</span></h2>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-item"><div class="why-icon">🚚</div><div class="why-title">Free Ongkir</div><div class="why-desc">Gratis ongkir min. belanja Rp 150rb ke seluruh Indonesia</div></div>
+    <div class="why-item"><div class="why-icon">💰</div><div class="why-title">COD Tersedia</div><div class="why-desc">Bayar di tempat, aman dan terpercaya</div></div>
+    <div class="why-item"><div class="why-icon">🔄</div><div class="why-title">Bisa Tukar</div><div class="why-desc">Salah ukuran? Bisa tukar dalam 3 hari</div></div>
+    <div class="why-item"><div class="why-icon">🏷️</div><div class="why-title">Harga Grosir</div><div class="why-desc">Beli 3+ item dapat harga spesial reseller</div></div>
+  </div>
+</section>
+
+<section class="testi-section">
+  <div class="reveal">
+    <div class="sec-tag">💬 Review Pembeli</div>
+    <h2 class="sec-title">Kata <span>Pelanggan</span></h2>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Kualitas bajunya bagus banget, gak tipis, jahitannya rapi. Udah beli 5 kali dan selalu puas!"</p><div class="testi-name">Siti Nurhaliza</div><div class="testi-loc">Pelanggan Setia · Bandung</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Responsif banget, chat langsung dibalas. Packingnya juga rapi, gak ada yang cacat. Recommended!"</p><div class="testi-name">Aulia Rahma</div><div class="testi-loc">Reseller · Surabaya</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Harganya murah tapi kualitas premium. Dress midi-nya lagi viral di FYP aku, banyak yang tanya beli di mana!"</p><div class="testi-name">Putri Ayu</div><div class="testi-loc">Content Creator · Jakarta</div></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="reveal">
+    <h2 class="cta-title">Mau Tampil <span>Kece Hari Ini?</span></h2>
+    <p class="cta-sub">Chat kami sekarang dan dapatkan rekomendasi outfit sesuai selera kamu!</p>
+    <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20order%20baju%20kekinian!" target="_blank" class="cta-btn">💬 Chat WhatsApp Sekarang</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">ZARA <span>FASHION</span></div>
+  <div class="footer-links">
+    <a href="https://wa.me/6289630486382" target="_blank">📱 WhatsApp</a>
+    <a href="https://instagram.com/_wnjstudio_" target="_blank">📸 Instagram</a>
+    <a href="https://tiktok.com/@wnjstudio" target="_blank">🎵 TikTok</a>
+  </div>
+  <div class="footer-copy">© 2026 Zara Fashion · All rights reserved.</div>
+  <div class="footer-made">Website by <span>WNJ STUDIO</span></div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
+  });
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>

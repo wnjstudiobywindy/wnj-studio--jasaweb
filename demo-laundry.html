@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BERSIH LAUNDRY — Cuci Bersih, Wangi, Cepat!</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F8FF;--dark:#0D1B2E;
+    --blue:#1A6BCC;--blue2:#4D96E8;--blue3:#D0E8FF;
+    --teal:#0EA5A0;--cream:#EEF4FF;--cream2:#DCE8F5;
+    --text:#1A2E42;--muted:#7A90A8;--white:#FFFFFF;--green:#25D366;
+    --border:#D8E8F5;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Lexend',sans-serif;overflow-x:hidden;}
+
+  .wa-float{position:fixed;bottom:24px;right:24px;z-index:999;width:58px;height:58px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.6rem;box-shadow:0 4px 20px rgba(37,211,102,.4);animation:pulse 2.5s ease-in-out infinite;transition:transform .2s;}
+  .wa-float:hover{transform:scale(1.1);}
+  @keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4);}50%{box-shadow:0 4px 32px rgba(37,211,102,.7);}}
+
+  header{background:var(--white);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border);}
+  .logo{font-size:1.2rem;font-weight:800;color:var(--dark);letter-spacing:-.01em;}
+  .logo span{color:var(--blue);}
+  .header-wa{background:var(--blue);color:var(--white);text-decoration:none;padding:9px 20px;border-radius:50px;font-size:.75rem;font-weight:700;letter-spacing:.03em;display:flex;align-items:center;gap:6px;transition:opacity .2s;}
+  .header-wa:hover{opacity:.88;}
+
+  .hero{background:var(--dark);padding:64px 24px 72px;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(26,107,204,.25),transparent 65%);}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(26,107,204,.15);border:1px solid rgba(26,107,204,.3);color:var(--blue2);font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:7px 18px;border-radius:50px;margin-bottom:28px;opacity:0;animation:up .7s .1s forwards;}
+  .hero-title{font-size:clamp(2.5rem,9vw,4.2rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:16px;opacity:0;animation:up .7s .25s forwards;}
+  .hero-title span{color:var(--blue2);}
+  .hero-sub{font-size:.95rem;color:rgba(255,255,255,.5);max-width:380px;margin:0 auto 36px;line-height:1.8;font-weight:300;opacity:0;animation:up .7s .4s forwards;}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:up .7s .55s forwards;}
+  .btn-blue{background:var(--blue);color:var(--white);text-decoration:none;padding:14px 32px;border-radius:50px;font-weight:700;font-size:.85rem;letter-spacing:.03em;transition:transform .2s,opacity .2s;box-shadow:0 4px 20px rgba(26,107,204,.4);}
+  .btn-blue:hover{transform:translateY(-2px);opacity:.9;}
+  .btn-ghost{background:transparent;color:rgba(255,255,255,.65);text-decoration:none;padding:14px 32px;border-radius:50px;font-weight:500;font-size:.85rem;border:1px solid rgba(255,255,255,.15);transition:border-color .2s,color .2s;}
+  .btn-ghost:hover{border-color:var(--blue2);color:var(--blue2);}
+  .hero-stats{display:flex;justify-content:center;gap:40px;margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07);opacity:0;animation:up .7s .7s forwards;}
+  .stat-val{font-size:1.8rem;font-weight:800;color:var(--blue2);line-height:1;}
+  .stat-lbl{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:4px;}
+
+  .marquee{background:var(--blue);padding:12px 0;overflow:hidden;}
+  .marquee-track{display:flex;white-space:nowrap;animation:scroll 20s linear infinite;}
+  .marquee-item{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--white);padding:0 32px;display:flex;align-items:center;gap:16px;}
+  .marquee-item::after{content:'●';font-size:.4rem;}
+
+  section{padding:64px 24px;}
+  .sec-tag{display:inline-block;background:var(--cream2);color:var(--blue);font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:6px 16px;border-radius:50px;margin-bottom:16px;}
+  .sec-title{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;line-height:1.1;margin-bottom:8px;}
+  .sec-title span{color:var(--blue);}
+  .sec-sub{font-size:.88rem;color:var(--muted);line-height:1.7;font-weight:300;}
+
+  /* PAKET */
+  .paket-section{background:var(--cream);}
+  .paket-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:36px;}
+  @media(min-width:480px){.paket-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(min-width:700px){.paket-grid{grid-template-columns:repeat(3,1fr);}}
+
+  .paket-card{background:var(--white);border-radius:16px;padding:24px;border:2px solid var(--border);position:relative;transition:border-color .2s,transform .2s,box-shadow .2s;}
+  .paket-card:hover{border-color:var(--blue2);transform:translateY(-3px);box-shadow:0 8px 24px rgba(26,107,204,.1);}
+  .paket-card.popular{border-color:var(--blue);}
+  .popular-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--blue);color:var(--white);font-size:.6rem;font-weight:700;letter-spacing:.1em;padding:5px 16px;border-radius:50px;white-space:nowrap;}
+  .paket-icon{font-size:2.2rem;margin-bottom:14px;}
+  .paket-name{font-weight:800;font-size:1rem;margin-bottom:6px;}
+  .paket-desc{font-size:.75rem;color:var(--muted);line-height:1.6;margin-bottom:14px;font-weight:300;}
+  .paket-price{font-weight:800;font-size:1.3rem;color:var(--blue);margin-bottom:12px;}
+  .paket-price span{font-size:.75rem;font-weight:400;color:var(--muted);}
+  .paket-features{list-style:none;margin-bottom:16px;}
+  .paket-features li{font-size:.72rem;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center;font-weight:300;}
+  .paket-features li::before{content:'✓';color:var(--blue);font-weight:700;flex-shrink:0;}
+  .paket-btn{width:100%;background:var(--blue);color:var(--white);border:none;border-radius:10px;padding:11px;font-family:'Lexend',sans-serif;font-size:.75rem;font-weight:700;cursor:pointer;text-decoration:none;display:block;text-align:center;transition:opacity .2s;}
+  .paket-btn:hover{opacity:.88;}
+  .paket-btn.outline{background:transparent;color:var(--blue);border:2px solid var(--blue);}
+  .paket-btn.outline:hover{background:var(--blue);color:var(--white);}
+
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px;}
+  @media(min-width:600px){.why-grid{grid-template-columns:repeat(4,1fr);}}
+  .why-item{background:var(--white);border-radius:16px;padding:24px 18px;text-align:center;border:1px solid var(--border);transition:border-color .2s,transform .2s;}
+  .why-item:hover{border-color:var(--blue2);transform:translateY(-3px);}
+  .why-icon{font-size:2rem;margin-bottom:12px;}
+  .why-title{font-weight:700;font-size:.88rem;margin-bottom:6px;}
+  .why-desc{font-size:.72rem;color:var(--muted);line-height:1.6;font-weight:300;}
+
+  /* ANTAR JEMPUT */
+  .pickup-section{background:var(--dark);padding:56px 24px;text-align:center;position:relative;}
+  .pickup-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50%,rgba(26,107,204,.2),transparent 65%);}
+  .pickup-title{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;color:var(--white);line-height:1.2;margin-bottom:12px;position:relative;}
+  .pickup-title span{color:var(--blue2);}
+  .pickup-sub{font-size:.88rem;color:rgba(255,255,255,.5);max-width:360px;margin:0 auto 28px;line-height:1.7;font-weight:300;position:relative;}
+  .pickup-btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--white);text-decoration:none;padding:14px 36px;border-radius:50px;font-weight:700;font-size:.85rem;box-shadow:0 4px 20px rgba(37,211,102,.35);transition:transform .2s;position:relative;}
+  .pickup-btn:hover{transform:translateY(-2px);}
+
+  .steps-section{background:var(--cream);}
+  .steps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px;}
+  @media(min-width:600px){.steps-grid{grid-template-columns:repeat(4,1fr);}}
+  .step-item{text-align:center;}
+  .step-circle{width:56px;height:56px;background:var(--blue);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;margin:0 auto 14px;}
+  .step-title{font-weight:700;font-size:.85rem;margin-bottom:6px;}
+  .step-desc{font-size:.72rem;color:var(--muted);line-height:1.6;font-weight:300;}
+
+  .testi-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:36px;}
+  @media(min-width:600px){.testi-grid{grid-template-columns:repeat(3,1fr);}}
+  .testi-card{background:var(--white);border-radius:16px;padding:24px;border:1px solid var(--border);}
+  .testi-stars{color:#F5A623;font-size:.8rem;margin-bottom:10px;}
+  .testi-text{font-size:.82rem;line-height:1.75;font-style:italic;color:var(--text);margin-bottom:16px;font-weight:300;}
+  .testi-name{font-weight:700;font-size:.82rem;}
+  .testi-loc{font-size:.7rem;color:var(--muted);}
+
+  .cta-section{background:var(--blue);text-align:center;padding:72px 24px;}
+  .cta-title{font-size:clamp(2rem,6vw,3rem);font-weight:800;color:var(--white);line-height:1.2;margin-bottom:16px;}
+  .cta-sub{font-size:.88rem;color:rgba(255,255,255,.7);max-width:360px;margin:0 auto 36px;line-height:1.8;font-weight:300;}
+  .cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--white);color:var(--blue);text-decoration:none;padding:16px 40px;border-radius:50px;font-weight:800;font-size:.88rem;box-shadow:0 4px 24px rgba(0,0,0,.15);transition:transform .2s,opacity .2s;}
+  .cta-btn:hover{transform:translateY(-3px);opacity:.95;}
+
+  footer{background:var(--dark);padding:36px 24px 24px;text-align:center;border-top:1px solid rgba(255,255,255,.05);}
+  .footer-logo{font-size:1.3rem;font-weight:800;color:var(--white);margin-bottom:8px;}
+  .footer-logo span{color:var(--blue2);}
+  .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:16px 0;font-size:.78rem;}
+  .footer-links a{color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s;}
+  .footer-links a:hover{color:var(--blue2);}
+  .footer-copy{font-size:.7rem;color:rgba(255,255,255,.18);margin-top:20px;}
+  .footer-made{font-size:.68rem;color:rgba(255,255,255,.12);margin-top:6px;}
+  .footer-made span{color:var(--blue2);}
+
+  @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20pesan%20laundry!" target="_blank" class="wa-float">💬</a>
+
+<header>
+  <div class="logo">BERSIH <span>LAUNDRY</span></div>
+  <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20pesan%20laundry!" target="_blank" class="header-wa">💬 Pesan Sekarang</a>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">🧺 Antar Jemput Gratis · Radius 3 KM</div>
+  <h1 class="hero-title">Cuci Bersih, <span>Wangi & Cepat!</span></h1>
+  <p class="hero-sub">Laundry kiloan & satuan, antar jemput gratis, selesai dalam 1–2 hari. Pesan mudah via WhatsApp!</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20pesan%20laundry!" target="_blank" class="btn-blue">💬 Pesan Sekarang</a>
+    <a href="#paket" class="btn-ghost">Lihat Paket ↓</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-val">800+</div><div class="stat-lbl">Pelanggan</div></div>
+    <div><div class="stat-val">1–2 Hr</div><div class="stat-lbl">Selesai</div></div>
+    <div><div class="stat-val">⭐4.9</div><div class="stat-lbl">Rating</div></div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Cuci Kiloan</span><span class="marquee-item">Setrika Rapi</span>
+    <span class="marquee-item">Antar Jemput</span><span class="marquee-item">Selesai 1 Hari</span>
+    <span class="marquee-item">Anti Bau</span><span class="marquee-item">Wangi Tahan Lama</span>
+    <span class="marquee-item">Cuci Kiloan</span><span class="marquee-item">Setrika Rapi</span>
+    <span class="marquee-item">Antar Jemput</span><span class="marquee-item">Selesai 1 Hari</span>
+    <span class="marquee-item">Anti Bau</span><span class="marquee-item">Wangi Tahan Lama</span>
+  </div>
+</div>
+
+<section class="paket-section" id="paket">
+  <div class="reveal">
+    <div class="sec-tag">🧺 Paket Layanan</div>
+    <h2 class="sec-title">Pilihan <span>Paket Laundry</span></h2>
+    <p class="sec-sub">Semua paket sudah termasuk cuci, bilas, dan pengeringan dengan mesin terbaik</p>
+  </div>
+  <div class="paket-grid reveal">
+    <div class="paket-card">
+      <div class="paket-icon">👕</div>
+      <div class="paket-name">Cuci Kiloan</div>
+      <div class="paket-desc">Pakaian sehari-hari, cuci bersih tanpa setrika</div>
+      <div class="paket-price">Rp 7.000 <span>/ kg</span></div>
+      <ul class="paket-features">
+        <li>Cuci mesin & kering</li>
+        <li>Pewangi premium</li>
+        <li>Selesai 1–2 hari</li>
+      </ul>
+      <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20pesan%20Cuci%20Kiloan" target="_blank" class="paket-btn outline">Pesan Sekarang</a>
+    </div>
+    <div class="paket-card popular">
+      <div class="popular-tag">⚡ Paling Laris</div>
+      <div class="paket-icon">✨</div>
+      <div class="paket-name">Cuci + Setrika</div>
+      <div class="paket-desc">Pakaian bersih, rapi, dan siap pakai langsung!</div>
+      <div class="paket-price">Rp 10.000 <span>/ kg</span></div>
+      <ul class="paket-features">
+        <li>Cuci mesin & kering</li>
+        <li>Setrika rapi & presisi</li>
+        <li>Pewangi premium</li>
+        <li>Selesai 1–2 hari</li>
+      </ul>
+      <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20pesan%20Cuci%20%2B%20Setrika" target="_blank" class="paket-btn">Pesan Sekarang</a>
+    </div>
+    <div class="paket-card">
+      <div class="paket-icon">🛏️</div>
+      <div class="paket-name">Laundry Spesial</div>
+      <div class="paket-desc">Sepatu, tas, boneka, bed cover, karpet</div>
+      <div class="paket-price">Mulai Rp 25.000 <span>/ item</span></div>
+      <ul class="paket-features">
+        <li>Cuci khusus item besar</li>
+        <li>Proses hati-hati</li>
+        <li>Selesai 2–3 hari</li>
+      </ul>
+      <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20tanya%20Laundry%20Spesial" target="_blank" class="paket-btn outline">Tanya Harga</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <div class="sec-tag">💙 Keunggulan</div>
+    <h2 class="sec-title">Kenapa <span>Pilih Kami?</span></h2>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-item"><div class="why-icon">🚗</div><div class="why-title">Antar Jemput Gratis</div><div class="why-desc">Gratis antar jemput dalam radius 3 km dari lokasi</div></div>
+    <div class="why-item"><div class="why-icon">⚡</div><div class="why-title">Selesai 1 Hari</div><div class="why-desc">Express tersedia! Pakaian bersih kembali hari ini</div></div>
+    <div class="why-item"><div class="why-icon">🌸</div><div class="why-title">Wangi Tahan Lama</div><div class="why-desc">Pakai pewangi premium anti bau dan antibakteri</div></div>
+    <div class="why-item"><div class="why-icon">📦</div><div class="why-title">Packing Rapi</div><div class="why-desc">Dilipat rapi, dikemas plastik bersih sebelum diantar</div></div>
+  </div>
+</section>
+
+<section class="pickup-section">
+  <div class="reveal">
+    <h2 class="pickup-title">Mau <span>Antar Jemput?</span></h2>
+    <p class="pickup-sub">Tinggal chat, kami yang jemput ke rumah kamu! Gratis untuk radius 3 km.</p>
+    <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20request%20jemput%20laundry!" target="_blank" class="pickup-btn">💬 Request Jemput Sekarang</a>
+  </div>
+</section>
+
+<section class="steps-section">
+  <div class="reveal">
+    <div class="sec-tag">📱 Cara Pesan</div>
+    <h2 class="sec-title">Pesan <span>Super Mudah!</span></h2>
+  </div>
+  <div class="steps-grid reveal">
+    <div class="step-item"><div class="step-circle">1</div><div class="step-title">Chat WA</div><div class="step-desc">Hubungi kami dan beritahu jumlah & jenis cucian</div></div>
+    <div class="step-item"><div class="step-circle">2</div><div class="step-title">Dijemput</div><div class="step-desc">Kami jemput cucian ke rumah kamu gratis!</div></div>
+    <div class="step-item"><div class="step-circle">3</div><div class="step-title">Proses Cuci</div><div class="step-desc">Dicuci bersih, disetrika rapi, dikemas cantik</div></div>
+    <div class="step-item"><div class="step-circle">4</div><div class="step-title">Diantar Kembali</div><div class="step-desc">Cucian bersih wangi diantar ke pintu rumahmu! 🎉</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <div class="sec-tag">💬 Testimoni</div>
+    <h2 class="sec-title">Kata <span>Pelanggan</span></h2>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Laundry paling enak! Dijemput, diantar, bersih banget, wangi tahan lama. Gak pernah pindah laundry lain sejak pakai ini!"</p><div class="testi-name">Bu Ratna</div><div class="testi-loc">Pelanggan Rutin · Depok</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Karpet dan bed cover dicuci bersih banget, gak ada bau apek sama sekali. Harganya juga wajar, hasil memuaskan!"</p><div class="testi-name">Pak Doni</div><div class="testi-loc">Pelanggan Baru · Bogor</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Pakai laundry ini udah 1 tahun. Responsif, tepat waktu, dan hasil cuciannya selalu bersih rapi. Sangat recommended!"</p><div class="testi-name">Mbak Siska</div><div class="testi-loc">Pelanggan Setia · Jakarta</div></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="reveal">
+    <h2 class="cta-title">Capek Cuci Sendiri? Kami Siap Bantu! 🧺</h2>
+    <p class="cta-sub">Chat sekarang dan nikmati kemudahan laundry antar jemput!</p>
+    <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20pesan%20laundry%20antar%20jemput!" target="_blank" class="cta-btn">💬 Pesan via WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">BERSIH <span>LAUNDRY</span></div>
+  <div class="footer-links">
+    <a href="https://wa.me/6289630486382" target="_blank">📱 WhatsApp</a>
+    <a href="https://instagram.com/_wnjstudio_" target="_blank">📸 Instagram</a>
+    <span style="color:rgba(255,255,255,.3)">🕐 Buka 07.00 – 21.00</span>
+  </div>
+  <div class="footer-copy">© 2026 Bersih Laundry · All rights reserved.</div>
+  <div class="footer-made">Website by <span>WNJ STUDIO</span></div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>

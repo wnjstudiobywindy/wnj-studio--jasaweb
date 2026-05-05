@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOST GRIYA ASRI — Nyaman, Bersih & Strategis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F8F6F2;--dark:#1A1610;
+    --green:#2D6A4F;--green2:#52B788;--green3:#D8F3DC;
+    --gold:#C9963A;--cream:#F2EDE4;--cream2:#E8DFD0;
+    --text:#2A2018;--muted:#8A7A6A;--white:#FFFFFF;--wa:#25D366;
+    --border:#E0D8CC;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;}
+
+  .wa-float{position:fixed;bottom:24px;right:24px;z-index:999;width:58px;height:58px;background:var(--wa);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.6rem;box-shadow:0 4px 20px rgba(37,211,102,.4);animation:pulse 2.5s ease-in-out infinite;transition:transform .2s;}
+  .wa-float:hover{transform:scale(1.1);}
+  @keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4);}50%{box-shadow:0 4px 32px rgba(37,211,102,.7);}}
+
+  header{background:var(--white);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border);}
+  .logo{font-size:1.1rem;font-weight:800;color:var(--dark);}
+  .logo span{color:var(--green);}
+  .header-wa{background:var(--green);color:var(--white);text-decoration:none;padding:9px 20px;border-radius:50px;font-size:.75rem;font-weight:700;display:flex;align-items:center;gap:6px;transition:opacity .2s;}
+  .header-wa:hover{opacity:.88;}
+
+  .hero{background:var(--dark);padding:64px 24px 72px;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(45,106,79,.25),transparent 65%);}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(45,106,79,.15);border:1px solid rgba(45,106,79,.3);color:var(--green2);font-size:.68rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:7px 18px;border-radius:50px;margin-bottom:28px;opacity:0;animation:up .7s .1s forwards;}
+  .hero-title{font-size:clamp(2.2rem,8vw,4rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:16px;opacity:0;animation:up .7s .25s forwards;}
+  .hero-title span{color:var(--green2);}
+  .hero-sub{font-size:.95rem;color:rgba(255,255,255,.5);max-width:400px;margin:0 auto 36px;line-height:1.8;font-weight:300;opacity:0;animation:up .7s .4s forwards;}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:up .7s .55s forwards;}
+  .btn-green{background:var(--green);color:var(--white);text-decoration:none;padding:14px 32px;border-radius:50px;font-weight:700;font-size:.85rem;transition:transform .2s,opacity .2s;box-shadow:0 4px 20px rgba(45,106,79,.4);}
+  .btn-green:hover{transform:translateY(-2px);opacity:.9;}
+  .btn-ghost{background:transparent;color:rgba(255,255,255,.65);text-decoration:none;padding:14px 32px;border-radius:50px;font-weight:500;font-size:.85rem;border:1px solid rgba(255,255,255,.15);transition:border-color .2s,color .2s;}
+  .btn-ghost:hover{border-color:var(--green2);color:var(--green2);}
+  .hero-stats{display:flex;justify-content:center;gap:40px;margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07);opacity:0;animation:up .7s .7s forwards;}
+  .stat-val{font-size:1.8rem;font-weight:800;color:var(--green2);line-height:1;}
+  .stat-lbl{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:4px;}
+
+  .marquee{background:var(--green);padding:12px 0;overflow:hidden;}
+  .marquee-track{display:flex;white-space:nowrap;animation:scroll 22s linear infinite;}
+  .marquee-item{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--white);padding:0 32px;display:flex;align-items:center;gap:16px;}
+  .marquee-item::after{content:'◆';font-size:.4rem;}
+
+  section{padding:64px 24px;}
+  .sec-tag{display:inline-block;background:var(--green3);color:var(--green);font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:6px 16px;border-radius:50px;margin-bottom:16px;}
+  .sec-title{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;line-height:1.1;margin-bottom:8px;}
+  .sec-title span{color:var(--green);}
+  .sec-sub{font-size:.88rem;color:var(--muted);line-height:1.7;font-weight:300;}
+
+  /* TIPE KAMAR */
+  .kamar-section{background:var(--cream);}
+  .kamar-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:36px;}
+  @media(min-width:600px){.kamar-grid{grid-template-columns:repeat(3,1fr);}}
+  .kamar-card{background:var(--white);border-radius:20px;overflow:hidden;border:2px solid var(--border);transition:border-color .25s,transform .25s,box-shadow .25s;}
+  .kamar-card:hover{border-color:var(--green2);transform:translateY(-4px);box-shadow:0 10px 28px rgba(45,106,79,.1);}
+  .kamar-card.popular{border-color:var(--green);}
+  .kamar-top{padding:28px 24px 20px;position:relative;}
+  .kamar-badge{position:absolute;top:16px;right:16px;background:var(--green);color:var(--white);font-size:.6rem;font-weight:700;letter-spacing:.1em;padding:4px 12px;border-radius:50px;}
+  .kamar-icon{font-size:2.5rem;margin-bottom:14px;}
+  .kamar-type{font-weight:800;font-size:1.05rem;margin-bottom:6px;}
+  .kamar-desc{font-size:.75rem;color:var(--muted);line-height:1.6;font-weight:300;margin-bottom:14px;}
+  .kamar-price{font-weight:800;font-size:1.4rem;color:var(--green);}
+  .kamar-price span{font-size:.75rem;font-weight:400;color:var(--muted);}
+  .kamar-divider{height:1px;background:var(--border);margin:0 24px;}
+  .kamar-fasilitas{padding:16px 24px 24px;}
+  .kamar-fasilitas-title{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+  .fasilitas-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+  .fasilitas-tag{background:var(--green3);color:var(--green);font-size:.65rem;font-weight:600;padding:4px 10px;border-radius:50px;}
+  .kamar-btn{width:100%;background:var(--green);color:var(--white);border:none;border-radius:10px;padding:11px;font-family:'Inter',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;text-decoration:none;display:block;text-align:center;transition:opacity .2s;}
+  .kamar-btn:hover{opacity:.88;}
+  .kamar-btn.outline{background:transparent;color:var(--green);border:2px solid var(--green);}
+  .kamar-btn.outline:hover{background:var(--green);color:var(--white);}
+
+  /* FASILITAS */
+  .fas-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px;}
+  @media(min-width:600px){.fas-grid{grid-template-columns:repeat(4,1fr);}}
+  .fas-item{background:var(--white);border-radius:16px;padding:24px 18px;text-align:center;border:1px solid var(--border);transition:border-color .2s,transform .2s;}
+  .fas-item:hover{border-color:var(--green2);transform:translateY(-3px);}
+  .fas-icon{font-size:2rem;margin-bottom:12px;}
+  .fas-title{font-weight:700;font-size:.88rem;margin-bottom:4px;}
+  .fas-desc{font-size:.72rem;color:var(--muted);line-height:1.5;font-weight:300;}
+
+  /* LOKASI */
+  .lokasi-section{background:var(--cream);}
+  .lokasi-content{display:grid;grid-template-columns:1fr;gap:32px;margin-top:36px;}
+  @media(min-width:600px){.lokasi-content{grid-template-columns:1fr 1fr;}}
+  .lokasi-map{background:var(--dark);border-radius:20px;min-height:220px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden;}
+  .lokasi-map::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50%,rgba(45,106,79,.2),transparent);}
+  .lokasi-map span{position:relative;}
+  .lokasi-info{display:flex;flex-direction:column;gap:14px;}
+  .lokasi-item{display:flex;align-items:flex-start;gap:14px;padding:16px;background:var(--white);border-radius:14px;border:1px solid var(--border);}
+  .lokasi-item-icon{font-size:1.4rem;flex-shrink:0;}
+  .lokasi-item-title{font-weight:700;font-size:.88rem;margin-bottom:3px;}
+  .lokasi-item-desc{font-size:.75rem;color:var(--muted);line-height:1.5;font-weight:300;}
+
+  .testi-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:36px;}
+  @media(min-width:600px){.testi-grid{grid-template-columns:repeat(3,1fr);}}
+  .testi-card{background:var(--white);border-radius:16px;padding:24px;border:1px solid var(--border);}
+  .testi-stars{color:#F5A623;font-size:.8rem;margin-bottom:10px;}
+  .testi-text{font-size:.82rem;line-height:1.75;font-style:italic;color:var(--text);margin-bottom:16px;font-weight:300;}
+  .testi-name{font-weight:700;font-size:.82rem;}
+  .testi-loc{font-size:.7rem;color:var(--muted);}
+
+  .cta-section{background:var(--green);text-align:center;padding:72px 24px;}
+  .cta-title{font-size:clamp(2rem,6vw,3rem);font-weight:800;color:var(--white);line-height:1.2;margin-bottom:16px;}
+  .cta-sub{font-size:.88rem;color:rgba(255,255,255,.75);max-width:380px;margin:0 auto 36px;line-height:1.8;font-weight:300;}
+  .cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--white);color:var(--green);text-decoration:none;padding:16px 40px;border-radius:50px;font-weight:800;font-size:.9rem;box-shadow:0 4px 24px rgba(0,0,0,.15);transition:transform .2s;}
+  .cta-btn:hover{transform:translateY(-3px);}
+
+  footer{background:var(--dark);padding:36px 24px 24px;text-align:center;border-top:1px solid rgba(255,255,255,.05);}
+  .footer-logo{font-size:1.2rem;font-weight:800;color:var(--white);margin-bottom:8px;}
+  .footer-logo span{color:var(--green2);}
+  .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:16px 0;font-size:.78rem;}
+  .footer-links a{color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s;}
+  .footer-links a:hover{color:var(--green2);}
+  .footer-copy{font-size:.7rem;color:rgba(255,255,255,.18);margin-top:20px;}
+  .footer-made{font-size:.68rem;color:rgba(255,255,255,.12);margin-top:6px;}
+  .footer-made span{color:var(--green2);}
+
+  @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20tanya%20kamar%20kost!" target="_blank" class="wa-float">💬</a>
+
+<header>
+  <div class="logo">KOST <span>GRIYA ASRI</span></div>
+  <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20survey%20kamar%20kost!" target="_blank" class="header-wa">💬 Tanya Kamar</a>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">🏠 Kamar Tersedia · Bisa Survey Kapanpun</div>
+  <h1 class="hero-title">Kost <span>Nyaman & Bersih</span><br>Harga Bersahabat</h1>
+  <p class="hero-sub">Kamar kost strategis, fasilitas lengkap, lingkungan aman & nyaman. Cocok untuk mahasiswa & pekerja.</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20survey%20kamar%20kost!" target="_blank" class="btn-green">💬 Tanya Ketersediaan</a>
+    <a href="#kamar" class="btn-ghost">Lihat Kamar ↓</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-val">20+</div><div class="stat-lbl">Kamar</div></div>
+    <div><div class="stat-val">95%</div><div class="stat-lbl">Terisi</div></div>
+    <div><div class="stat-val">⭐4.9</div><div class="stat-lbl">Rating</div></div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">WiFi Kencang</span><span class="marquee-item">AC di Setiap Kamar</span>
+    <span class="marquee-item">Parkir Luas</span><span class="marquee-item">CCTV 24 Jam</span>
+    <span class="marquee-item">Dapur Bersama</span><span class="marquee-item">Laundry Tersedia</span>
+    <span class="marquee-item">WiFi Kencang</span><span class="marquee-item">AC di Setiap Kamar</span>
+    <span class="marquee-item">Parkir Luas</span><span class="marquee-item">CCTV 24 Jam</span>
+    <span class="marquee-item">Dapur Bersama</span><span class="marquee-item">Laundry Tersedia</span>
+  </div>
+</div>
+
+<section class="kamar-section" id="kamar">
+  <div class="reveal">
+    <div class="sec-tag">🛏️ Tipe Kamar</div>
+    <h2 class="sec-title">Pilih Kamar <span>Sesuai Budget</span></h2>
+    <p class="sec-sub">Semua kamar dilengkapi kasur, lemari, dan meja belajar</p>
+  </div>
+  <div class="kamar-grid reveal">
+    <div class="kamar-card">
+      <div class="kamar-top">
+        <div class="kamar-icon">🛏️</div>
+        <div class="kamar-type">Kamar Standar</div>
+        <div class="kamar-desc">Cocok untuk mahasiswa, fasilitas lengkap dan nyaman</div>
+        <div class="kamar-price">Rp 800.000 <span>/ bulan</span></div>
+      </div>
+      <div class="kamar-divider"></div>
+      <div class="kamar-fasilitas">
+        <div class="kamar-fasilitas-title">Fasilitas</div>
+        <div class="fasilitas-list">
+          <span class="fasilitas-tag">Kasur</span><span class="fasilitas-tag">Lemari</span>
+          <span class="fasilitas-tag">Meja Belajar</span><span class="fasilitas-tag">WiFi</span>
+          <span class="fasilitas-tag">Kamar Mandi Luar</span>
+        </div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20tanya%20Kamar%20Standar" target="_blank" class="kamar-btn outline">Tanya Ketersediaan</a>
+      </div>
+    </div>
+    <div class="kamar-card popular">
+      <div class="kamar-top">
+        <div class="kamar-badge">⭐ Terpopuler</div>
+        <div class="kamar-icon">🏠</div>
+        <div class="kamar-type">Kamar Deluxe</div>
+        <div class="kamar-desc">Kamar luas dengan AC, kamar mandi dalam & air panas</div>
+        <div class="kamar-price">Rp 1.200.000 <span>/ bulan</span></div>
+      </div>
+      <div class="kamar-divider"></div>
+      <div class="kamar-fasilitas">
+        <div class="kamar-fasilitas-title">Fasilitas</div>
+        <div class="fasilitas-list">
+          <span class="fasilitas-tag">AC</span><span class="fasilitas-tag">Kasur Spring</span>
+          <span class="fasilitas-tag">KM Dalam</span><span class="fasilitas-tag">Air Panas</span>
+          <span class="fasilitas-tag">Lemari Besar</span><span class="fasilitas-tag">WiFi</span>
+        </div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20tanya%20Kamar%20Deluxe" target="_blank" class="kamar-btn">Tanya Ketersediaan</a>
+      </div>
+    </div>
+    <div class="kamar-card">
+      <div class="kamar-top">
+        <div class="kamar-icon">✨</div>
+        <div class="kamar-type">Kamar Premium</div>
+        <div class="kamar-desc">Kamar terluas, fully furnished, cocok untuk profesional</div>
+        <div class="kamar-price">Rp 1.800.000 <span>/ bulan</span></div>
+      </div>
+      <div class="kamar-divider"></div>
+      <div class="kamar-fasilitas">
+        <div class="kamar-fasilitas-title">Fasilitas</div>
+        <div class="fasilitas-list">
+          <span class="fasilitas-tag">AC 1PK</span><span class="fasilitas-tag">TV</span>
+          <span class="fasilitas-tag">Kulkas</span><span class="fasilitas-tag">KM Dalam</span>
+          <span class="fasilitas-tag">Air Panas</span><span class="fasilitas-tag">WiFi</span>
+        </div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20tanya%20Kamar%20Premium" target="_blank" class="kamar-btn outline">Tanya Ketersediaan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <div class="sec-tag">🏡 Fasilitas</div>
+    <h2 class="sec-title">Fasilitas <span>Lengkap</span></h2>
+  </div>
+  <div class="fas-grid reveal">
+    <div class="fas-item"><div class="fas-icon">📶</div><div class="fas-title">WiFi Super Cepat</div><div class="fas-desc">Internet 100 Mbps unlimited 24 jam</div></div>
+    <div class="fas-item"><div class="fas-icon">🅿️</div><div class="fas-title">Parkir Luas</div><div class="fas-desc">Parkir motor & mobil tersedia, aman berterali</div></div>
+    <div class="fas-item"><div class="fas-icon">📷</div><div class="fas-title">CCTV 24 Jam</div><div class="fas-desc">Sistem keamanan CCTV di semua sudut area</div></div>
+    <div class="fas-item"><div class="fas-icon">🍳</div><div class="fas-title">Dapur Bersama</div><div class="fas-desc">Dapur lengkap, kulkas bersama, kompor gas</div></div>
+    <div class="fas-item"><div class="fas-icon">🧺</div><div class="fas-title">Laundry</div><div class="fas-desc">Mesin cuci tersedia, jasa laundry kiloan murah</div></div>
+    <div class="fas-item"><div class="fas-icon">🌿</div><div class="fas-title">Taman Asri</div><div class="fas-desc">Lingkungan hijau, bersih, dan sejuk</div></div>
+    <div class="fas-item"><div class="fas-icon">🔒</div><div class="fas-title">Keamanan 24 Jam</div><div class="fas-desc">Penjaga keamanan siaga, sistem kunci pintu ganda</div></div>
+    <div class="fas-item"><div class="fas-icon">🧹</div><div class="fas-title">Kebersihan Terjaga</div><div class="fas-desc">Cleaning service rutin setiap hari</div></div>
+  </div>
+</section>
+
+<section class="lokasi-section">
+  <div class="reveal">
+    <div class="sec-tag">📍 Lokasi</div>
+    <h2 class="sec-title">Lokasi <span>Strategis</span></h2>
+    <p class="sec-sub">Dekat kampus, pusat perbelanjaan, dan akses transportasi umum</p>
+  </div>
+  <div class="lokasi-content reveal">
+    <div class="lokasi-map"><span>🗺️</span></div>
+    <div class="lokasi-info">
+      <div class="lokasi-item"><div class="lokasi-item-icon">🎓</div><div><div class="lokasi-item-title">Dekat Kampus</div><div class="lokasi-item-desc">5 menit dari Universitas & sekolah terdekat</div></div></div>
+      <div class="lokasi-item"><div class="lokasi-item-icon">🛒</div><div><div class="lokasi-item-title">Dekat Minimarket</div><div class="lokasi-item-desc">Alfamart & Indomaret 2 menit jalan kaki</div></div></div>
+      <div class="lokasi-item"><div class="lokasi-item-icon">🚌</div><div><div class="lokasi-item-title">Akses Transportasi</div><div class="lokasi-item-desc">Dekat halte bus & stasiun kereta</div></div></div>
+      <div class="lokasi-item"><div class="lokasi-item-icon">🍜</div><div><div class="lokasi-item-title">Kuliner Lengkap</div><div class="lokasi-item-desc">Banyak warung makan & restoran di sekitar</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <div class="sec-tag">💬 Testimoni</div>
+    <h2 class="sec-title">Kata <span>Penghuni Kami</span></h2>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Kost paling nyaman yang pernah aku tempati! Bersih, aman, WiFi kencang, dan Bu Kos-nya baik banget. Recommended!"</p><div class="testi-name">Rizki Mahasiswa</div><div class="testi-loc">Penghuni 2 Tahun · Lantai 2</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Kamar deluxe-nya luas dan bersih. AC dingin, air panas lancar. Lokasi juga strategis dekat kantor. Puas banget!"</p><div class="testi-name">Mbak Dina</div><div class="testi-loc">Karyawan Swasta · Kamar Deluxe</div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Harga terjangkau tapi fasilitas lengkap. Lingkungannya aman dan tenang, cocok buat yang kerja dari rumah!"</p><div class="testi-name">Pak Andi</div><div class="testi-loc">Freelancer · Kamar Premium</div></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="reveal">
+    <h2 class="cta-title">Kamar Terbatas! 🏠<br>Segera Booking Sekarang</h2>
+    <p class="cta-sub">Jangan sampai kehabisan! Chat kami sekarang untuk cek ketersediaan dan jadwal survey.</p>
+    <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20cek%20ketersediaan%20kamar%20kost!" target="_blank" class="cta-btn">💬 Cek Ketersediaan</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">KOST <span>GRIYA ASRI</span></div>
+  <div class="footer-links">
+    <a href="https://wa.me/6289630486382" target="_blank">📱 WhatsApp</a>
+    <a href="https://instagram.com/_wnjstudio_" target="_blank">📸 Instagram</a>
+    <a href="mailto:wnjstudiobywindy@gmail.com">✉️ Email</a>
+  </div>
+  <div class="footer-copy">© 2026 Kost Griya Asri · All rights reserved.</div>
+  <div class="footer-made">Website by <span>WNJ STUDIO</span></div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>

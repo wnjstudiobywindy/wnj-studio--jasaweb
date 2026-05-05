@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WARUNG BU SARI — Pesan Sekarang!</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:     #FDFAF5;
+    --dark:   #1A1410;
+    --brown:  #6B3F1A;
+    --orange: #E8621A;
+    --orange2:#FF8C42;
+    --cream:  #F5EDD8;
+    --cream2: #EDE0C4;
+    --text:   #3D2B1A;
+    --muted:  #9A8070;
+    --white:  #FFFFFF;
+    --green:  #25D366;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── FLOATING WA BUTTON ── */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    width: 58px; height: 58px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 1.6rem;
+    box-shadow: 0 4px 20px rgba(37,211,102,.4);
+    animation: pulse 2.5s ease-in-out infinite;
+    transition: transform .2s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,.4); }
+    50%      { box-shadow: 0 4px 32px rgba(37,211,102,.7); }
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--dark);
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top:0; z-index: 100;
+  }
+  .header-logo {
+    font-size: 1.1rem; font-weight: 800; letter-spacing: .05em;
+    color: var(--white);
+  }
+  .header-logo span { color: var(--orange2); }
+  .header-wa {
+    background: var(--green);
+    color: var(--white); text-decoration: none;
+    padding: 8px 18px; border-radius: 50px;
+    font-size: .75rem; font-weight: 700; letter-spacing: .05em;
+    display: flex; align-items: center; gap: 6px;
+    transition: opacity .2s;
+  }
+  .header-wa:hover { opacity: .88; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    padding: 56px 24px 64px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position: absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(232,98,26,.2), transparent 65%);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,98,26,.15);
+    border: 1px solid rgba(232,98,26,.3);
+    color: var(--orange2); font-size: .7rem; font-weight: 600;
+    letter-spacing: .15em; text-transform: uppercase;
+    padding: 7px 18px; border-radius: 50px;
+    margin-bottom: 28px;
+    opacity:0; animation: up .7s .1s forwards;
+  }
+  .hero-title {
+    font-size: clamp(2.2rem, 8vw, 3.8rem);
+    font-weight: 800; line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 16px;
+    opacity:0; animation: up .7s .25s forwards;
+  }
+  .hero-title span { color: var(--orange2); }
+  .hero-subtitle {
+    font-size: 1rem; color: rgba(255,255,255,.55);
+    font-weight: 300; line-height: 1.7;
+    max-width: 400px; margin: 0 auto 36px;
+    opacity:0; animation: up .7s .4s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    opacity:0; animation: up .7s .55s forwards;
+  }
+  .btn-wa {
+    background: var(--green);
+    color: var(--white); text-decoration: none;
+    padding: 14px 32px; border-radius: 50px;
+    font-weight: 700; font-size: .85rem; letter-spacing: .05em;
+    display: flex; align-items: center; gap: 8px;
+    transition: transform .2s, opacity .2s;
+    box-shadow: 0 4px 20px rgba(37,211,102,.3);
+  }
+  .btn-wa:hover { transform: translateY(-2px); opacity: .9; }
+  .btn-scroll {
+    background: transparent;
+    color: rgba(255,255,255,.6); text-decoration: none;
+    padding: 14px 32px; border-radius: 50px;
+    font-weight: 500; font-size: .85rem;
+    border: 1px solid rgba(255,255,255,.15);
+    transition: border-color .2s, color .2s;
+  }
+  .btn-scroll:hover { border-color: var(--orange2); color: var(--orange2); }
+
+  .hero-stats {
+    display: flex; justify-content: center; gap: 40px;
+    margin-top: 48px; padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    opacity:0; animation: up .7s .7s forwards;
+  }
+  .stat-val {
+    font-size: 1.8rem; font-weight: 800; color: var(--orange2);
+    line-height:1;
+  }
+  .stat-lbl { font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-top:4px; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 64px 24px; }
+  .sec-tag {
+    display: inline-block;
+    background: var(--cream2); color: var(--brown);
+    font-size: .65rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 50px; margin-bottom: 16px;
+  }
+  .sec-title {
+    font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800;
+    line-height: 1.1; color: var(--dark); margin-bottom: 8px;
+  }
+  .sec-title span { color: var(--orange); }
+  .sec-sub { font-size: .88rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  /* ── MENU / PRODUK ── */
+  .menu-section { background: var(--cream); }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 14px; margin-top: 36px;
+  }
+  @media(min-width:600px){ .menu-grid { grid-template-columns: repeat(3,1fr); } }
+
+  .menu-card {
+    background: var(--white);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(107,63,26,.08);
+    transition: transform .25s, box-shadow .25s;
+    cursor: pointer;
+  }
+  .menu-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(107,63,26,.14); }
+
+  .menu-img {
+    width:100%; aspect-ratio:1;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, var(--cream), var(--cream2));
+  }
+  .menu-info { padding: 14px; }
+  .menu-name { font-weight: 700; font-size: .9rem; margin-bottom: 4px; }
+  .menu-desc { font-size: .72rem; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+  .menu-price { font-weight: 800; font-size: 1rem; color: var(--orange); }
+  .menu-order {
+    width:100%; margin-top: 10px;
+    background: var(--orange); color: var(--white);
+    border: none; border-radius: 8px;
+    padding: 9px; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: .75rem; font-weight: 700; cursor: pointer;
+    transition: opacity .2s;
+    text-decoration: none; display: block; text-align: center;
+  }
+  .menu-order:hover { opacity: .88; }
+
+  /* ── KEUNGGULAN ── */
+  .why-grid {
+    display: grid; grid-template-columns: repeat(2,1fr);
+    gap: 16px; margin-top: 36px;
+  }
+  @media(min-width:600px){ .why-grid { grid-template-columns: repeat(3,1fr); } }
+
+  .why-item {
+    background: var(--white);
+    border-radius: 16px; padding: 24px 20px;
+    text-align: center;
+    border: 1px solid var(--cream2);
+    transition: border-color .2s, transform .2s;
+  }
+  .why-item:hover { border-color: var(--orange2); transform: translateY(-3px); }
+  .why-icon { font-size: 2rem; margin-bottom: 12px; }
+  .why-title { font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
+  .why-desc { font-size: .75rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* ── TESTIMONI ── */
+  .testi-section { background: var(--cream); }
+  .testi-grid {
+    display: grid; grid-template-columns: 1fr;
+    gap: 14px; margin-top: 36px;
+  }
+  @media(min-width:600px){ .testi-grid { grid-template-columns: repeat(3,1fr); } }
+
+  .testi-card {
+    background: var(--white);
+    border-radius: 16px; padding: 24px;
+    border: 1px solid var(--cream2);
+  }
+  .testi-stars { color: #F5A623; font-size: .8rem; margin-bottom: 10px; }
+  .testi-text { font-size: .82rem; line-height: 1.75; color: var(--text); font-style: italic; margin-bottom: 16px; font-weight: 300; }
+  .testi-name { font-weight: 700; font-size: .82rem; }
+  .testi-loc { font-size: .7rem; color: var(--muted); }
+
+  /* ── CARA ORDER ── */
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(2,1fr);
+    gap: 16px; margin-top: 36px;
+  }
+  @media(min-width:600px){ .steps-grid { grid-template-columns: repeat(4,1fr); } }
+
+  .step-item { text-align: center; }
+  .step-circle {
+    width: 56px; height: 56px;
+    background: var(--orange); color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.2rem;
+    margin: 0 auto 14px;
+  }
+  .step-title { font-weight: 700; font-size: .85rem; margin-bottom: 6px; }
+  .step-desc { font-size: .72rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--dark);
+    text-align: center; padding: 72px 24px;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(232,98,26,.15), transparent 65%);
+  }
+  .cta-title {
+    font-size: clamp(2rem, 6vw, 3rem); font-weight: 800;
+    color: var(--white); line-height: 1.2; margin-bottom: 16px;
+    position:relative;
+  }
+  .cta-title span { color: var(--orange2); }
+  .cta-sub {
+    font-size: .88rem; color: rgba(255,255,255,.5);
+    max-width: 360px; margin: 0 auto 36px; line-height: 1.8;
+    font-weight: 300; position:relative;
+  }
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--green); color: var(--white);
+    text-decoration: none; padding: 16px 40px; border-radius: 50px;
+    font-weight: 800; font-size: .9rem; letter-spacing: .05em;
+    box-shadow: 0 4px 24px rgba(37,211,102,.35);
+    transition: transform .2s, opacity .2s; position:relative;
+  }
+  .cta-btn:hover { transform: translateY(-3px); opacity: .92; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0D0B08;
+    padding: 36px 24px 24px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .footer-logo { font-size: 1.3rem; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+  .footer-logo span { color: var(--orange2); }
+  .footer-contact {
+    display: flex; justify-content:center; gap: 20px; flex-wrap: wrap;
+    margin: 16px 0; font-size: .78rem; color: rgba(255,255,255,.4);
+  }
+  .footer-contact a { color: rgba(255,255,255,.5); text-decoration:none; transition: color .2s; }
+  .footer-contact a:hover { color: var(--orange2); }
+  .footer-copy { font-size: .7rem; color: rgba(255,255,255,.2); margin-top: 20px; }
+  .footer-made { font-size: .68rem; color: rgba(255,255,255,.15); margin-top: 6px; }
+  .footer-made span { color: var(--orange2); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes up { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity .65s ease,transform .65s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/6289630486382?text=Halo%20Bu%20Sari%2C%20saya%20mau%20pesan!" target="_blank" class="wa-float">💬</a>
+
+<!-- HEADER -->
+<header>
+  <div class="header-logo">WARUNG <span>BU SARI</span></div>
+  <a href="https://wa.me/6289630486382?text=Halo%20Bu%20Sari%2C%20saya%20mau%20pesan!" target="_blank" class="header-wa">💬 Pesan Sekarang</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🍽️ Buka Setiap Hari 07.00 – 21.00</div>
+  <h1 class="hero-title">Masakan Rumahan<br><span>Enak & Murah</span></h1>
+  <p class="hero-subtitle">Nasi padang, soto ayam, lauk lengkap — dibuat segar setiap hari. Bisa makan di tempat atau pesan antar!</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/6289630486382?text=Halo%20Bu%20Sari%2C%20saya%20mau%20pesan!" target="_blank" class="btn-wa">💬 Pesan via WhatsApp</a>
+    <a href="#menu" class="btn-scroll">Lihat Menu ↓</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-val">500+</div>
+      <div class="stat-lbl">Pelanggan</div>
+    </div>
+    <div>
+      <div class="stat-val">10 Thn</div>
+      <div class="stat-lbl">Berpengalaman</div>
+    </div>
+    <div>
+      <div class="stat-val">⭐ 4.9</div>
+      <div class="stat-lbl">Rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="reveal">
+    <div class="sec-tag">🍱 Menu Kami</div>
+    <h2 class="sec-title">Pilihan Menu <span>Favorit</span></h2>
+    <p class="sec-sub">Semua dibuat segar setiap hari pakai bahan pilihan</p>
+  </div>
+  <div class="menu-grid reveal">
+    <div class="menu-card">
+      <div class="menu-img">🍛</div>
+      <div class="menu-info">
+        <div class="menu-name">Nasi Padang Komplit</div>
+        <div class="menu-desc">Nasi + rendang + 3 lauk pilihan</div>
+        <div class="menu-price">Rp 20.000</div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20pesan%20Nasi%20Padang%20Komplit" target="_blank" class="menu-order">Pesan Sekarang</a>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🍲</div>
+      <div class="menu-info">
+        <div class="menu-name">Soto Ayam</div>
+        <div class="menu-desc">Kuah bening + ayam suwir + telur</div>
+        <div class="menu-price">Rp 15.000</div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20pesan%20Soto%20Ayam" target="_blank" class="menu-order">Pesan Sekarang</a>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🍗</div>
+      <div class="menu-info">
+        <div class="menu-name">Ayam Goreng</div>
+        <div class="menu-desc">Ayam kampung goreng renyah</div>
+        <div class="menu-price">Rp 18.000</div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20pesan%20Ayam%20Goreng" target="_blank" class="menu-order">Pesan Sekarang</a>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🥩</div>
+      <div class="menu-info">
+        <div class="menu-name">Rendang Sapi</div>
+        <div class="menu-desc">Rendang empuk bumbu meresap</div>
+        <div class="menu-price">Rp 25.000</div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20pesan%20Rendang%20Sapi" target="_blank" class="menu-order">Pesan Sekarang</a>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🥬</div>
+      <div class="menu-info">
+        <div class="menu-name">Sayur Lodeh</div>
+        <div class="menu-desc">Sayur segar bumbu santan</div>
+        <div class="menu-price">Rp 8.000</div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20pesan%20Sayur%20Lodeh" target="_blank" class="menu-order">Pesan Sekarang</a>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🍮</div>
+      <div class="menu-info">
+        <div class="menu-name">Paket Hemat</div>
+        <div class="menu-desc">Nasi + 2 lauk + minum</div>
+        <div class="menu-price">Rp 17.000</div>
+        <a href="https://wa.me/6289630486382?text=Halo%2C%20saya%20mau%20pesan%20Paket%20Hemat" target="_blank" class="menu-order">Pesan Sekarang</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section id="keunggulan">
+  <div class="reveal">
+    <div class="sec-tag">✨ Kenapa Pilih Kami</div>
+    <h2 class="sec-title">Keunggulan <span>Kami</span></h2>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-item">
+      <div class="why-icon">🌿</div>
+      <div class="why-title">Bahan Segar</div>
+      <div class="why-desc">Belanja pagi, masak pagi. Tidak pakai bahan kemarin.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">💰</div>
+      <div class="why-title">Harga Bersahabat</div>
+      <div class="why-desc">Porsi besar, harga tetap terjangkau untuk semua kalangan.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🚀</div>
+      <div class="why-title">Antar Cepat</div>
+      <div class="why-desc">Pesan via WA, siap antar dalam radius 3 km gratis ongkir.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🧑‍🍳</div>
+      <div class="why-title">Resep Turun-temurun</div>
+      <div class="why-desc">Bumbu asli warisan nenek, sudah terbukti selama 10 tahun.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">📦</div>
+      <div class="why-title">Bisa Catering</div>
+      <div class="why-desc">Terima pesanan arisan, rapat, dan acara keluarga.</div>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">⭐</div>
+      <div class="why-title">Rating Bintang 5</div>
+      <div class="why-desc">500+ pelanggan puas, banyak yang sudah langganan bertahun-tahun.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="testi-section" id="testimoni">
+  <div class="reveal">
+    <div class="sec-tag">💬 Kata Pelanggan</div>
+    <h2 class="sec-title">Mereka <span>Sudah Coba</span></h2>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Soto ayamnya enak banget, kuahnya gurih dan ayamnya empuk. Udah langganan 2 tahun gak pindah-pindah!"</p>
+      <div class="testi-name">Ibu Rina</div>
+      <div class="testi-loc">Pelanggan Setia · Jakarta Selatan</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Pesan catering buat arisan 30 orang, semua suka! Harganya terjangkau dan masakannya enak kayak masakan rumah."</p>
+      <div class="testi-name">Pak Hendra</div>
+      <div class="testi-loc">Pelanggan Catering · Depok</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Antar cepet, packing rapi, dan yang penting enak! Nasi padangnya paling enak se-kompleks sini deh!"</p>
+      <div class="testi-name">Dina</div>
+      <div class="testi-loc">Pelanggan Delivery · Bogor</div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA ORDER -->
+<section id="cara-order">
+  <div class="reveal">
+    <div class="sec-tag">📱 Cara Pesan</div>
+    <h2 class="sec-title">Pesan <span>Gampang Banget!</span></h2>
+  </div>
+  <div class="steps-grid reveal">
+    <div class="step-item">
+      <div class="step-circle">1</div>
+      <div class="step-title">Chat WA Kami</div>
+      <div class="step-desc">Klik tombol WhatsApp dan ceritakan pesananmu</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">2</div>
+      <div class="step-title">Pilih Menu</div>
+      <div class="step-desc">Pilih menu favoritmu, bisa juga minta rekomendasi</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">3</div>
+      <div class="step-title">Konfirmasi</div>
+      <div class="step-desc">Konfirmasi alamat dan waktu pengiriman</div>
+    </div>
+    <div class="step-item">
+      <div class="step-circle">4</div>
+      <div class="step-title">Siap Makan!</div>
+      <div class="step-desc">Pesanan siap diantar atau diambil di tempat 🎉</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="reveal">
+    <h2 class="cta-title">Laper? <span>Pesan Sekarang!</span></h2>
+    <p class="cta-sub">Respon cepat, makanan segar, harga bersahabat. Chat kami sekarang!</p>
+    <a href="https://wa.me/6289630486382?text=Halo%20Bu%20Sari%2C%20saya%20mau%20pesan%20makanan!" target="_blank" class="cta-btn">
+      💬 Chat WhatsApp Sekarang
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">WARUNG <span>BU SARI</span></div>
+  <div class="footer-contact">
+    <a href="https://wa.me/6289630486382" target="_blank">📱 WhatsApp</a>
+    <a href="https://instagram.com/_wnjstudio_" target="_blank">📸 Instagram</a>
+    <span>🕐 Buka 07.00 – 21.00</span>
+  </div>
+  <div class="footer-copy">© 2026 Warung Bu Sari · All rights reserved.</div>
+  <div class="footer-made">Website by <span>WNJ STUDIO</span></div>
+</footer>
+
+<script>
+  // SMOOTH SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // SCROLL REVEAL
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
